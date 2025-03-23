@@ -7,7 +7,7 @@ So, there is ```customize-linux``` procedure in guix which can be used to produc
                           (configs "")
                           extra-version)
 ```
-As you can see it requires a ```defconfig``` (not a ```.config``` we usually use in other distros). To produce such file you need to get Linux source code. Then, as always, make a ```.config``` (or provide one you have). Then run ```make savedefconfig```. This command will created the ```defconfig``` file. It can be located using guile ```local-file``` procedure.
+As you can see it requires a ```defconfig``` (not a ```.config``` we usually use in other distros). To produce such file you need to get Linux source code. Then, as always, make a ```.config``` (or provide one you have). Then run ```make savedefconfig```. This command will create the ```defconfig``` file. It can be located using guile ```local-file``` procedure.
 Here is an example of my linux package:
 ```
 (define-module (my-local-packages)
