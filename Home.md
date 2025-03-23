@@ -1,1 +1,1 @@
-You are not welcome here but anyway.
+```(display "hi!\n")```
