@@ -5,12 +5,12 @@ Hyper‐V is relatively popular solution for deploying a hypervisor. Especially 
 Creating an iso of Guix is trivial and described here in [Guix manual](https://guix.gnu.org/manual/devel/en/html_node/Building-the-Installation-Image.html). Unfortunately, such image will not boot on gen 2 hyper-v vm. It will not mount the virtual disk. This can be resolved by adding initrd modules hv_storvsc, hv_vmbus and hv_utils.
 ```scheme
 ...
-(define installation-os-nonfree
+(define installation-os
+  ;; The operating system used on installation images for USB sticks etc.
   (operating-system
-    (inherit installation-os)
-    (kernel linux-6.14)
     (initrd-modules (append (list "hv_storvsc" "hv_vmbus" "hv_utils")
                             %base-initrd-modules))
+    (host-name "gnu")
 ...
 ```
 
