@@ -23,3 +23,31 @@ This will generate an installation image which will successfully run on gen 2 hy
 After booting Guix, I choose manual installation using command line. There you can create (or copy one of many examples from /etc/configuration/) config file. Don't forget to include hv_storvsc, hv_vmbus, hv_utils the same way you did for the installation image.
 
 # Fixing screen resolution
+My original goal was to deploy a headless Guix (system) instance. But for some reason the thought appeared in my head - "why not install x11"? So I installed my favorite window manager and found out that my vm screen is running in 1024x768 pixels. This vm can do better. Especially knowing that it's default resolution is 1920x1200. This information can be viewed by running this powershell command.
+```powershell
+Get-VMVideo -VMName "myvm"
+```
+After some investigation I found out that I can set resolution using hyperv_fb. There are two options.
+## Set resolution in GRUB menu
+Boot the vm, choose the desired Guix boot entry and press 'e' to edit the boot parameters. You need to add "video=hyperv_fb:1920x1200". Modify the "linux" line to include new resolution. Originally this line looks something like this.
+```grub
+linux /gnu/store/...-linux.../bzImage root=/dev/sdX quiet
+```
+Make it look like this
+```grub
+linux /gnu/store/...-linux.../bzImage root=/dev/sdX quiet video=hyperv_fb:1920x1200
+```
+Then press Ctr+x and boot the vm. Unfortunately, it didn't work and I don't know why. But setting resolution to 1920x1080 worked. Which is better but this vm resolution will reset after a reboot.
+## Set resolution in the system configuration file
+Just append kernel-arguments with described above parameter.
+```scheme
+...
+(operating-system
+  (initrd-modules (append (list "hv_storvsc" "hv_vmbus" "hv_utils")
+                          %base-initrd-modules))
+  (kernel-arguments
+   (append
+    '("video=hyperv_fb:1920x1080")
+    %default-kernel-arguments))
+...
+```
