@@ -20,5 +20,6 @@ guix system image --image-type=iso9660 gnu/system/install.scm
 This will generate an installation image which will successfully run on gen 2 hyper-v vm.
 
 # Installing Guix
+After booting Guix, I choose manual installation using command line. There you can create (or copy one of many examples from /etc/configuration/) config file. Don't forget to include hv_storvsc, hv_vmbus, hv_utils the same way you did for the installation image.
 
 # Fixing screen resolution
