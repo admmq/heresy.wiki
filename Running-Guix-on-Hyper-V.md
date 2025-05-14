@@ -25,7 +25,7 @@ After booting Guix, I choose manual installation using command line. There you c
 # Fixing screen resolution
 My original goal was to deploy a headless Guix (system) instance. But for some reason the thought appeared in my head - "why not install x11"? So I installed my favorite window manager and found out that my vm screen is running in 1024x768 pixels. This vm can do better. Especially knowing that it's default resolution is 1920x1200. This information can be viewed by running this powershell command.
 ```powershell
-Get-VMVideo -VMName "myvm"
+Get-VMVideo -VMName "my vm name"
 ```
 After some investigation I found out that I can set resolution using hyperv_fb. There are two options.
 ## Set resolution in GRUB menu
